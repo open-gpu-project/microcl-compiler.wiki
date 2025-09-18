@@ -108,41 +108,6 @@ graph TD
     class A,D,F,H,J,L,N,OA,OB,OC,OD,OE,P,R,T,U,V file
 ```
 
-## Simplified Pipeline View
-
-For a high-level understanding of the compilation flow:
-
-```mermaid
-flowchart TD
-    A[Source Code] --> B[Clang Driver]
-    B --> C[Preprocessor clangLex]
-    C --> D[Lexer clangLex]
-    D --> E[Parser clangParse]
-    E --> F[Semantic Analysis clangSema]
-    F --> G[CodeGen clangCodeGen]
-    G --> H[LLVM IR]
-    H --> I[LLVM Middle-end Optimizer]
-    I --> J[LLVM Backend]
-    J --> K[Selection DAG]
-    K --> L[Instruction Selection]
-    L --> M[Register Allocation]
-    M --> N[Assembly]
-    N --> O[Object Files]
-    O --> P[Linker]
-    P --> Q[Executable]
-    
-    style C fill:#e1f5fe
-    style D fill:#e1f5fe
-    style E fill:#e1f5fe
-    style F fill:#e1f5fe
-    style G fill:#e1f5fe
-    style I fill:#f3e5f5
-    style J fill:#e8f5e8
-    style K fill:#e8f5e8
-    style L fill:#e8f5e8
-    style M fill:#e8f5e8
-```
-
 ## Detailed Phase Breakdown
 
 ### 1. **Clang Driver Phase**
@@ -336,3 +301,38 @@ Handles target-specific code generation, including instruction selection, regist
 5. **Machine Code**: Final binary representation
 
 This modular architecture enables multiple frontends to share optimization infrastructure and allows the same optimizations to benefit all supported languages and targets.
+
+## Simplified Pipeline View
+
+For a high-level understanding of the compilation flow:
+
+```mermaid
+flowchart TD
+    A[Source Code] --> B[Clang Driver]
+    B --> C[Preprocessor clangLex]
+    C --> D[Lexer clangLex]
+    D --> E[Parser clangParse]
+    E --> F[Semantic Analysis clangSema]
+    F --> G[CodeGen clangCodeGen]
+    G --> H[LLVM IR]
+    H --> I[LLVM Middle-end Optimizer]
+    I --> J[LLVM Backend]
+    J --> K[Selection DAG]
+    K --> L[Instruction Selection]
+    L --> M[Register Allocation]
+    M --> N[Assembly]
+    N --> O[Object Files]
+    O --> P[Linker]
+    P --> Q[Executable]
+    
+    style C fill:#e1f5fe
+    style D fill:#e1f5fe
+    style E fill:#e1f5fe
+    style F fill:#e1f5fe
+    style G fill:#e1f5fe
+    style I fill:#f3e5f5
+    style J fill:#e8f5e8
+    style K fill:#e8f5e8
+    style L fill:#e8f5e8
+    style M fill:#e8f5e8
+```
